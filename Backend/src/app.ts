@@ -1,7 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
-import "./config/createDatabase";
-
+import "../config/createDatabase"
 const app = express();
 dotenv.config();
 

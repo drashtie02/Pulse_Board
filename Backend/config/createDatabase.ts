@@ -35,3 +35,5 @@ async function testConnection() {
 }
 
 testConnection();
+
+export default testConnection;
