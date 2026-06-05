@@ -3,7 +3,13 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: "Backend/.env" });
 
-const sequelize = new Sequelize(
+// console.log({
+//   DB_NAME: process.env.DB_NAME,
+//   DB_USER: process.env.DB_USER,
+//   DB_PASSWORD: process.env.DB_PASSWORD,
+// });
+
+ const sequelize = new Sequelize(
 process.env.DB_NAME as string, 
 process.env.DB_USER as string, 
 process.env.DB_PASSWORD as string,
@@ -19,7 +25,7 @@ async function testConnection() {
         await sequelize.authenticate(); // test database connection 
         console.log("Database connected Successfully!");
 
-        await sequelize.query("CREATE DATABASE pulse_board");
+        await sequelize.query("CREATE DATABASE  pulse_board");
         console.log("Database Created Successfully!")
 
     } catch(err: any) {
@@ -36,4 +42,5 @@ async function testConnection() {
 
 testConnection();
 
-export default testConnection;
+
+export {testConnection, sequelize} 

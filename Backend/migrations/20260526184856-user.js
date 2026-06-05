@@ -20,7 +20,10 @@ module.exports = {
   },
 
   async down (queryInterface, Sequelize) {
+    await queryInterface.sequelize.query( 
     `DROP TABLE IF EXISTS "Users" CASCADE,
-     DROP TABLE IF EXISTS user_role`
+     DROP TYPE IF EXISTS user_role`
+    )
   }
 }
+
